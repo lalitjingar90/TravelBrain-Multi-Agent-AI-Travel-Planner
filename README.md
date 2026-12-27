@@ -15,6 +15,15 @@
     <br>
 </p>
 
+## What I Customized
+
+Built on top of the open-source [TravelBrain](https://github.com/KalyanM45/TravelBrain-Multi-Agent-AI-Travel-Planner) multi-agent LangGraph scaffold, with the following backend engineering upgrades for reliability, observability, and Indian travel budgeting:
+
+- **Graceful API/MCP Fallbacks (`flight_agent.py`, `weather_agent.py`, `final_agent.py`):** Decoupled external MCP API calls from LLM synthesis and added granular `try/except` blocks so free-tier rate limits or timeouts degrade cleanly to clearly labeled estimates instead of crashing the pipeline.
+- **Per-Agent Latency & Status Logging:** Added `time.time()` wrappers and status flags (`live`, `partial`, `fallback`, `failed`) across agent nodes to track execution latency and API reliability.
+- **Safer State Handling:** Replaced direct dictionary indexing with `state.get(...)` defaults to prevent `KeyError` crashes when an upstream agent returns empty or missing output.
+- **INR Budget-Allocation Prompts (`prompts.py`):** Localized prompts for Indian travelers (INR `₹` cost estimates, domestic train/bus alternatives for routes under 600 km, vegetarian/local dining options), enforced a structured **Morning / Afternoon / Evening** schedule, added a **35 / 30 / 20 / 15%** budget-split guide (Transport, Stay, Food, Activities/Buffer), and included an explicit **Over Budget Warning**.
+
 ## 📝 Table of Contents
 
 - [About](#about)
