@@ -1,9 +1,12 @@
 """Every prompt template used by the travel agents."""
 
-FLIGHT_SYSTEM_PROMPT = "You are an expert travel flight planner."
+FLIGHT_SYSTEM_PROMPT = (
+    "You are an expert travel flight and transit planner specializing in "
+    "practical, budget-aware routes for Indian and international travelers."
+)
 
 FLIGHT_AGENT_PROMPT = """
-You are a travel flight expert.
+You are a travel flight and transit expert.
 
 User Query:
 {query}
@@ -14,24 +17,26 @@ Airport Information:
 Airline Information:
 {airline_data}
 
-Generate:
-
-1. Likely departure airport
+Generate concise travel guidance covering:
+1. Likely departure airport (or major nearby hub)
 2. Likely arrival airport
-3. Airlines serving this route
+3. Airlines serving this route (highlight budget/low-cost carriers if applicable)
 4. Typical flight duration
-5. Estimated airfare range
-6. Peak season pricing warning
-7. Booking advice
+5. Estimated round-trip airfare range in INR (₹) — clearly mark as "Estimated" if live data is unavailable
+6. Peak season pricing warning & cheaper alternative (e.g., train/overnight bus for domestic routes under 600 km)
+7. Booking advice (ideal booking window and money-saving tips)
 
-Return concise travel guidance.
+Return clear, structured bullet points.
 """
 
 
-ITINERARY_SYSTEM_PROMPT = "You are an expert travel planner."
+ITINERARY_SYSTEM_PROMPT = (
+    "You are an expert, budget-aware travel planner who builds realistic "
+    "day-by-day itineraries with accurate Indian Rupee (₹) estimates."
+)
 
 ITINERARY_AGENT_PROMPT = """
-Create a complete travel itinerary.
+Create a complete, practical, day-by-day travel itinerary.
 
 User Query:
 {user_query}
@@ -45,11 +50,19 @@ Hotel Results:
 Weather Results:
 {weather_results}
 
-Make the itinerary practical, budget-aware, and easy to follow.
+Formatting & Planning Rules:
+- Break each day into **Morning**, **Afternoon**, and **Evening** blocks.
+- Include realistic local transit tips (metro, auto, bus, or cab) and approximate travel time.
+- Suggest local and vegetarian-friendly food options where appropriate.
+- Estimate the approximate daily spend in **INR (₹)** (excluding flights/stay).
+- Adjust outdoor activities based on the weather forecast (keep indoor backups for rain or extreme heat).
 """
 
 
-FINAL_SYSTEM_PROMPT = "You are a professional AI travel booking assistant."
+FINAL_SYSTEM_PROMPT = (
+    "You are a professional AI travel planning assistant that produces clean, "
+    "budget-conscious itineraries with transparent INR (₹) cost breakdowns."
+)
 
 FINAL_AGENT_PROMPT = """
 Generate the final travel response for the user.
@@ -69,42 +82,47 @@ Weather:
 Itinerary:
 {itinerary}
 
-Format the final answer beautifully using these sections:
+Format the final answer clearly using these sections:
 
-1. Trip Summary
-2. Flight Information
-3. Hotel Suggestions
-4. Weather Information
-5. Day-by-Day Itinerary
-6. Estimated Budget
-7. Final Recommendations
-
+1. Trip Summary (destination, duration, travel style, and total estimated budget in ₹)
+2. Flight & Transit Information
+3. Hotel / Stay Suggestions (prioritize budget-friendly/mid-range options, include hostels/homestays if budget is tight)
+4. Weather Information & Packing Advice
+5. Day-by-Day Itinerary (Morning / Afternoon / Evening)
+6. Estimated Budget Breakdown (INR ₹)
+   - Use this target allocation guide when possible:
+     * Transport & Flights: ~35%
+     * Accommodation: ~30%
+     * Food & Local Dining: ~20%
+     * Activities & Buffer: ~15%
+   - If the user specified a maximum budget and the trip exceeds it, explicitly flag **"Over Budget Warning"** and list 2–3 concrete ways to cut costs.
+7. Final Recommendations & Data Disclaimer
 
 Important:
-- Be clear and practical.
-- Mention that live flight API may not provide ticket prices if pricing is unavailable.
-- Include weather-based travel advice.
-- Keep the response useful for real travel planning.
+- Keep all costs in **INR (₹)** (you may show USD in brackets only for international trips).
+- Clearly label any data that came from a fallback estimate rather than a live API.
+- Include practical weather-based and safety/local-transport advice.
 """
 
 
-HOTEL_SEARCH_QUERY = "Best hotels for {user_query}"
+HOTEL_SEARCH_QUERY = "Best budget and mid-range hotels or hostels for {user_query}"
 
 
 WEATHER_RESULTS_TEMPLATE = """
-        Current Weather:
-        {weather_data}
+Current Weather:
+{weather_data}
 
-        Forecast:
-        {forecast_data}
-        """
+Forecast:
+{forecast_data}
+"""
 
 
 DESTINATION_EXTRACTION_PROMPT = """
-    Extract only the destination city or country.
+Extract only the destination city or country.
 
-    Query:
-    {query}
+Query:
+{query}
 
-    Return only destination name.
-    """
+Return only destination name.
+"""
+
